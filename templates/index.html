@@ -9,8 +9,8 @@
 <body>
     <div class="container">
         <header class="header">
-            <h1>🤖 Agentic Workflow System</h1>
-            <p class="subtitle">Dual Multi-Agent PDF Analysis Platform</p>
+            <h1>📋 Appointment Follow Up System</h1>
+            <p class="subtitle">Intelligent Therapy Session Analysis & Patient Engagement</p>
         </header>
 
         <div class="upload-section">
@@ -62,31 +62,64 @@
                 </div>
                 <div class="step" id="step2">
                     <div class="step-number">2</div>
-                    <div class="step-label">System 2: Strategy</div>
+                    <div class="step-label">Patient Chat</div>
                 </div>
                 <div class="step" id="step3">
                     <div class="step-number">3</div>
-                    <div class="step-label">Complete</div>
+                    <div class="step-label">Final Summary</div>
                 </div>
             </div>
         </div>
 
+        <div class="chat-section" id="chatSection" style="display: none;">
+            <h2 class="chat-title">Therapeutic Follow-Up Conversation</h2>
+            <p class="chat-subtitle">Based on the initial analysis, let's explore your experience further</p>
+            
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be added here dynamically -->
+                </div>
+                
+                <div class="chat-input-container">
+                    <textarea 
+                        id="chatInput" 
+                        class="chat-input" 
+                        placeholder="Type your message..."
+                        rows="3"
+                    ></textarea>
+                    <button class="chat-send-btn" id="chatSendBtn" onclick="sendMessage()">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                        </svg>
+                        Send
+                    </button>
+                </div>
+                
+                <button class="complete-chat-btn" id="completeChatBtn" onclick="completeChat()">
+                    Complete Conversation & Generate Final Summary
+                </button>
+            </div>
+        </div>
+
         <div class="results-section" id="resultsSection" style="display: none;">
-            <h2 class="results-title">Analysis Results</h2>
+            <h2 class="results-title">Complete Analysis Results</h2>
             
             <div class="output-tabs">
                 <button class="tab-btn active" data-tab="system1">
-                    System 1: Therapy Session Analysis
+                    Session Summary
                 </button>
-                <button class="tab-btn" data-tab="system2">
-                    System 2: Implementation Strategy
+                <button class="tab-btn" data-tab="chat">
+                    Follow Up Q&A
+                </button>
+                <button class="tab-btn" data-tab="email">
+                    Final Notes
                 </button>
             </div>
 
             <div class="output-container">
                 <div class="output-panel active" id="system1Panel">
                     <div class="output-header">
-                        <h3>System 1 Output</h3>
+                        <h3>System 1: Initial Therapy Session Analysis</h3>
                         <button class="download-btn" onclick="downloadOutput('system1')">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -97,23 +130,39 @@
                     <div class="output-content" id="system1Output"></div>
                 </div>
 
-                <div class="output-panel" id="system2Panel">
+                <div class="output-panel" id="chatPanel">
                     <div class="output-header">
-                        <h3>System 2 Output</h3>
-                        <button class="download-btn" onclick="downloadOutput('system2')">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                            </svg>
-                            Download
-                        </button>
+                        <h3>Follow-Up Conversation</h3>
                     </div>
-                    <div class="output-content" id="system2Output"></div>
+                    <div class="output-content chat-history-display" id="chatHistoryOutput"></div>
+                </div>
+
+                <!-- Hidden system2 output div - data stored but not displayed -->
+                <div style="display: none;" id="system2Output"></div>
+
+                <!-- Email Section as its own tab panel -->
+                <div class="output-panel" id="emailPanel">
+                    <div class="email-section" id="emailSection">
+                        <h4 class="email-title">Send to Therapist</h4>
+                        <p class="email-subtitle">Add any additional notes before sending the clinical summary</p>
+                        <div class="email-form">
+                            <textarea 
+                                id="additionalNotes" 
+                                class="additional-notes-input" 
+                                placeholder="Add any additional observations, concerns, or notes for the therapist..."
+                                rows="4"
+                            ></textarea>
+                            <button class="email-btn" onclick="sendToTherapist()">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                                Send Clinical Summary to Therapist
+                            </button>
+                            <div class="email-status" id="emailStatus" style="display: none;"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
-
-            <button class="new-analysis-btn" onclick="resetApp()">
-                Analyze Another PDF
-            </button>
         </div>
 
         <div class="error-message" id="errorMessage" style="display: none;">

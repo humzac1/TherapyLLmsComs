@@ -1,6 +1,17 @@
-# Dual Multi-Agent Orchestration System
+# Dual Multi-Agent Orchestration System with Interactive Chat
 
-A sophisticated dual-system multi-agent architecture powered by OpenAI's GPT models. System 1 analyzes therapy session transcripts through specialized sub-agents, then System 2 creates actionable implementation strategies based on System 1's output.
+A sophisticated three-stage multi-agent architecture powered by OpenAI's GPT models. System 1 analyzes therapy session transcripts, an interactive Chat Agent engages with the patient for follow-up, then System 2 creates comprehensive clinical summaries incorporating both analysis and conversation.
+
+## 🎉 NEW: Interactive Chat Feature
+
+The system now includes an **interactive chat interface** between System 1 and System 2:
+- **Patient Engagement**: Follow-up conversation after initial analysis
+- **Deeper Context**: Chat agent explores themes identified in System 1
+- **Richer Summaries**: System 2 receives both transcript analysis AND chat history
+- **Web UI**: Beautiful drag-and-drop interface with real-time chat
+
+👉 **Quick Start**: See [CHAT_QUICK_START.md](CHAT_QUICK_START.md) for the new workflow
+📖 **Technical Details**: See [CHAT_WORKFLOW.md](CHAT_WORKFLOW.md) for architecture
 
 ## System Architecture
 
@@ -19,21 +30,34 @@ PDF Document (Therapy Transcript)
 │    Master Agent (Synthesis)            │
 └────────────────────────────────────────┘
          ↓
-    output.txt
+    Initial Analysis
          ↓
 ┌────────────────────────────────────────┐
-│        SYSTEM 2: STRATEGY              │
+│    💬 CHAT AGENT (NEW!)                │
+│                                        │
+│    Interactive Follow-Up Conversation  │
+│    - Contextualized with System 1      │
+│    - Patient-driven exploration        │
+│    - Empathetic therapeutic support    │
+│    - No time limits                    │
+└────────────────────────────────────────┘
+         ↓
+    Chat History
+         ↓
+┌────────────────────────────────────────┐
+│    SYSTEM 2: CLINICAL SUMMARY          │
 │                                        │
 │    Master/Orchestrator Agent           │
+│    (Receives System 1 + Chat History)  │
 │              ↓                         │
 │    ├─→ Sub-Agent 1 (Action Plans)     │
 │    ├─→ Sub-Agent 2 (Risk Assessment)  │
 │    └─→ Sub-Agent 3 (Measurement)      │
 │              ↓                         │
-│    Master Agent (Implementation Guide) │
+│    Master Agent (Comprehensive Summary)│
 └────────────────────────────────────────┘
          ↓
-    output_system2.txt
+    Final Clinical Summary
 ```
 
 ## Features
@@ -46,20 +70,33 @@ PDF Document (Therapy Transcript)
   - **Sub-Agent 3**: Speech Patterns Agent (analyzes communication patterns)
 - **Output**: Comprehensive analysis with goals, challenges, patterns, and initial recommendations
 
-### System 2: Implementation Strategy
-- **Master/Orchestrator Agent**: Takes System 1 output and creates actionable plans
+### 💬 Chat Agent: Interactive Follow-Up (NEW!)
+- **Contextualized Conversation**: Initialized with System 1 analysis as context
+- **Empathetic Support**: Therapeutic, non-judgmental responses
+- **Patient-Driven**: Explore themes, ask questions, share reflections
+- **Flexible Duration**: No time limits, chat as long as needed
+- **Real-Time Interface**: Beautiful web UI with instant messaging
+- **Output**: Complete conversation history for System 2
+
+### System 2: Comprehensive Clinical Summary
+- **Master/Orchestrator Agent**: Synthesizes System 1 output AND chat history
 - **3 Specialized Sub-Agents**:
   - **Sub-Agent 1**: Action Plans Agent (creates specific action steps with timelines)
   - **Sub-Agent 2**: Risk Assessment Agent (identifies risks and mitigation strategies)
   - **Sub-Agent 3**: Measurement Strategy Agent (designs progress tracking framework)
-- **Output**: Detailed implementation guide with action plans, risk management, and metrics
+- **Enhanced Context**: Incorporates both transcript analysis and live patient conversation
+- **Output**: Comprehensive clinical summary with deeper insights
 
 ### Key Capabilities
-- **Fully Customizable System Prompts**: All 8 agents (2 masters + 6 sub-agents) have dedicated prompts in `config.py`
-- **Sequential Processing**: System 1 output automatically feeds into System 2
-- **Flexible Execution**: Run both systems together or independently
-- **PDF Processing**: Automatic text extraction from therapy transcripts
-- **Structured Outputs**: Well-organized reports saved to separate files
+- **🌐 Web UI**: Modern drag-and-drop interface with real-time chat
+- **💬 Interactive Chat**: Patient follow-up conversation between systems
+- **🎯 Contextualized**: Chat agent has full System 1 analysis as context
+- **📊 Three-Stage Workflow**: Analysis → Chat → Summary
+- **🔄 Sequential Processing**: Each stage feeds into the next
+- **📝 Complete History**: View System 1, chat transcript, and System 2 outputs
+- **⚙️ Fully Customizable**: All 8 agents + chat agent have configurable prompts
+- **📄 PDF Processing**: Automatic text extraction from therapy transcripts
+- **💾 Structured Outputs**: Well-organized reports with download options
 
 ## Setup Instructions
 
@@ -113,14 +150,36 @@ You can also adjust:
 
 ## Usage
 
-### 1. Prepare Your PDF
+### Option 1: Web UI with Chat (Recommended) 🌐
 
+The easiest way to use the system with the new interactive chat feature:
+
+```bash
+# Start the web server
+python app.py
+
+# Open browser to
+http://localhost:5000
+```
+
+**Workflow:**
+1. **Upload PDF**: Drag and drop therapy transcript
+2. **System 1 Analysis**: Automatic processing (30-60 seconds)
+3. **💬 Chat Interface**: Engage in follow-up conversation with patient
+4. **Complete Chat**: Click button when conversation is finished
+5. **System 2 Summary**: Comprehensive clinical summary generated
+6. **View Results**: Three tabs showing all outputs
+
+👉 See [CHAT_QUICK_START.md](CHAT_QUICK_START.md) for detailed guide
+
+### Option 2: Command Line (Original Method)
+
+For running without the chat interface:
+
+**1. Prepare Your PDF**
 Place your therapy session transcript PDF in an accessible location.
 
-### 2. Configure main.py
-
-Open `main.py` and adjust the configuration section:
-
+**2. Configure main.py**
 ```python
 # System 1: PDF Input Path
 PDF_PATH = "/path/to/your/therapy_transcript.pdf"
@@ -130,50 +189,57 @@ RUN_SYSTEM_1 = True   # Set to False to skip System 1
 RUN_SYSTEM_2 = True   # Set to False to run only System 1
 ```
 
-### 3. Run the System
-
+**3. Run the System**
 ```bash
 python main.py
 ```
 
-Or if `pip` installed Python 3 separately:
+### Execution Flow Comparison
 
-```bash
-python3 main.py
-```
+**Web UI (with Chat):**
+1. Upload PDF → System 1 analyzes
+2. Chat interface appears → Patient conversation
+3. Complete chat → System 2 processes (with chat history)
+4. View all three outputs in browser tabs
 
-### Execution Flow
-
-**When both systems run:**
-1. System 1 processes the PDF transcript
-2. System 1 extracts goals, challenges, and speech patterns
-3. System 1 saves analysis to `output.txt`
-4. System 2 reads `output.txt`
-5. System 2 creates action plans, risk assessments, and metrics
-6. System 2 saves implementation guide to `output_system2.txt`
-
-**Running independently:**
-- Set `RUN_SYSTEM_1 = False` to use existing `output.txt` and only run System 2
-- Set `RUN_SYSTEM_2 = False` to only analyze the transcript without creating implementation plans
+**Command Line (without Chat):**
+1. System 1 processes PDF → saves to `output.txt`
+2. System 2 reads `output.txt` → saves to `output_system2.txt`
+3. Review text files manually
 
 ## File Structure
 
 ```
 agentsHackathonLocal/
-├── main.py                      # Main execution script (CONFIGURE HERE)
+├── app.py                       # Flask web application (WEB UI)
+├── main.py                      # Command line execution (CLI)
 ├── config.py                    # All system prompts (CUSTOMIZE HERE)
 │
 ├── master_agent.py              # System 1 master orchestrator
 ├── master_agent_system2.py      # System 2 master orchestrator
-├── sub_agent.py                 # Generic sub-agent class (used by both systems)
+├── chat_agent.py                # Chat agent for patient interaction (NEW!)
+├── sub_agent.py                 # Generic sub-agent class
+│
+├── templates/
+│   └── index.html               # Web UI template
+├── static/
+│   ├── css/
+│   │   └── style.css            # Web UI styles
+│   └── js/
+│       └── main.js              # Web UI JavaScript
+│
+├── uploads/                     # PDF uploads (generated)
+├── outputs/                     # Analysis outputs (generated)
 │
 ├── requirements.txt             # Python dependencies
 ├── .env                         # API key configuration (CREATE THIS)
 ├── .gitignore                   # Git ignore rules
 │
-├── output.txt                   # System 1 output (generated)
-├── output_system2.txt           # System 2 output (generated)
-└── README.md                    # This file
+├── README.md                    # This file
+├── CHAT_QUICK_START.md          # Chat feature quick start guide (NEW!)
+├── CHAT_WORKFLOW.md             # Technical chat workflow docs (NEW!)
+├── README_WEB_UI.md             # Web UI documentation
+└── WEB_UI_QUICK_START.md        # Web UI quick start
 ```
 
 ## Customization Guide
@@ -248,16 +314,57 @@ To process non-PDF documents:
 - 3 for sub-agents
 - 1 for master final synthesis
 
+**Chat Agent**: Variable (depends on conversation length)
+- 1 API call per patient message
+- Typical conversation: 5-10 messages = 5-10 calls
+
 **System 2**: 5 API calls per execution
 - 1 for master initial analysis
 - 3 for sub-agents
 - 1 for master final synthesis
 
-**Total when running both**: 10 API calls
+**Total with Chat**: 15-25 API calls (System 1 + Chat + System 2)
 
-Estimated cost with GPT-4-turbo-preview: $0.20-0.60 per full execution (depends on transcript length and response sizes)
+Estimated cost with GPT-4-turbo-preview: 
+- Without chat: $0.20-0.60 per execution
+- With chat (10 messages): $0.40-1.00 per execution
 
-## Troubleshooting
+## Chat Feature Details
+
+### How the Chat Agent Works
+
+1. **Initialization**: After System 1 completes, ChatAgent is created with full System 1 output as context
+2. **Context Awareness**: Agent knows all themes, concerns, and patterns from the transcript
+3. **Conversation**: Patient and agent exchange messages in real-time
+4. **History Tracking**: All messages stored and formatted for System 2
+5. **Completion**: When patient is ready, chat history + System 1 output → System 2
+
+### Chat Agent Capabilities
+
+- ✅ **Empathetic responses** based on therapeutic best practices
+- ✅ **Clarifying questions** about ambiguous points in transcript
+- ✅ **Theme exploration** of issues identified in System 1
+- ✅ **Emotional validation** and supportive communication
+- ✅ **Open-ended questions** to encourage patient reflection
+- ✅ **Professional boundaries** maintained throughout
+
+### Benefits of the Chat Step
+
+1. **Deeper Understanding**: Clarify ambiguous points from transcript
+2. **Current State**: Capture patient's feelings after the session
+3. **Patient Voice**: Include patient's own reflections in summary
+4. **Richer Context**: System 2 gets both transcript AND conversation
+5. **Better Outcomes**: More comprehensive clinical insights
+
+### Example Chat Exchange
+
+```
+Assistant: "Hello! I've reviewed your therapy session transcript. 
+I'd like to explore some of the themes we identified together. 
+How are you feeling right now?"
+
+Patient: "I'm feeling a bit overwhelmed thinking about everything 
+we discussed."
 
 ### Common Issues
 
